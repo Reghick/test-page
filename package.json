@@ -1,0 +1,24 @@
+{
+  "name": "similis-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "homepage": "https://USERNAME.github.io/similis-landing/",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "vite": "^6.0.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "gh-pages": "^6.2.0"
+  }
+}

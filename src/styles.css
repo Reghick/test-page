@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    background: #0b0b0c;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #0b0b0c;
+    color: #d8cfbd;
+    font-family: theme('fontFamily.sans');
+    text-rendering: geometricPrecision;
+  }
+
+  ::selection {
+    background: rgba(183, 155, 91, 0.35);
+    color: #f4eddf;
+  }
+}
+
+@layer utilities {
+  .tracking-label {
+    letter-spacing: 0.32em;
+  }
+
+  .manuscript-texture {
+    background-image:
+      linear-gradient(rgba(216, 207, 189, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(216, 207, 189, 0.025) 1px, transparent 1px),
+      radial-gradient(circle at 30% 20%, rgba(183, 155, 91, 0.08), transparent 25%),
+      radial-gradient(circle at 70% 80%, rgba(169, 173, 176, 0.06), transparent 28%);
+    background-size: 52px 52px, 52px 52px, 100% 100%, 100% 100%;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 900ms ease, transform 900ms ease;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
